@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giáng Sinh An Lành - Merry Christmas</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Snow Container -->
+    <div class="snow-container" id="snowContainer"></div>
+
+    <!-- Title -->
+    <div class="christmas-title">
+        <h1 class="main-title">🎄 Merry Christmas 🎄</h1>
+        <p class="sub-title">Giáng Sinh An Lành</p>
+    </div>
+
+    <!-- Santa with Sleigh -->
+    <div class="santa-sleigh">
+        <img src="assets/pngegg 333333.png" alt="Ông già Noel với xe trượt tuyết" class="santa-sleigh-image">
+    </div>
+
+    <!-- Reindeer Decoration -->
+    <div class="reindeer-decoration">
+        <img src="assets/pngegg_2222.png" alt="Reindeer" class="reindeer-image">
+    </div>
+
+    <!-- Gingerbread Cookie Decoration -->
+    <div class="gingerbread-decoration">
+        <img src="assets/pngegg_ginggle.png" alt="Bánh gừng" class="gingerbread-image">
+    </div>
+
+    <!-- Candy Decoration -->
+    <div class="candy-decoration">
+        <img src="assets/canndy.png" alt="Kẹo" class="candy-image">
+    </div>
+
+    <!-- Christmas Stocking Decoration -->
+    <div class="stocking-decoration">
+        <img src="assets/111111111.png" alt="Tất Giáng sinh" class="stocking-image">
+    </div>
+
+    <!-- Main Content -->
+    <div class="christmas-scene">
+        <div style="width: 350px;"></div>
+        <!-- Center Gift Box -->
+        <div class="gift-container">
+            <p class="gift-hint">Em ơiiiiii!! Nhấn vô đâyyy nha!</p>
+
+            <div class="gift-box" id="giftBox">
+                <img src="assets/gift.png" alt="Hộp quà" class="gift-box-image">
+                <div class="gift-sparkle"></div>
+            </div>
+        </div>
+
+        <!-- Right - Christmas Tree -->
+        <div class="christmas-tree right-tree">
+            <img src="assets/pngtree-christmas-decor-isolated-tree-png-image_12612887.png" alt="Cây thông Giáng sinh" class="tree-image">
+        </div>
+    </div>
+
+    <!-- Explosion Particles -->
+    <div class="particles-container" id="particlesContainer"></div>
+
+    <!-- Confetti Container -->
+    <div class="confetti-container" id="confettiContainer"></div>
+
+    <!-- Christmas Card - flies out from gift box -->
+    <div class="christmas-card" id="christmasCard">
+        <div class="card-inner">
+            <div class="card-front">
+                <div class="card-snowflakes">
+                    <span>❄</span>
+                    <span>❄</span>
+                    <span>❄</span>
+                </div>
+                <h1 class="card-title">Merry Christmas</h1>
+                <p class="card-subtitle">Giáng Sinh An Lành</p>
+                <p class="card-hint">Click chỗ ni niiiii!</p>
+            </div>
+            <div class="card-back">
+                <div class="card-message">
+                    <h2>🎄 Cảm Ơn Em! 🎄</h2>
+                    <p class="message-text">
+                        Cảm ơn em đã đến đúng thời điểm. 
+                        Cảm ơn em đã lắng nghe, thấu hiểu, cũng như chính em cũng đã chia sẻ câu chuyện của mình với anh, Điều này khiến anh càng muốn chở che, bao bọc, đồng hành cùng em nhiều hơn. Em là món quà tuyệt vời nhất đối với anh
+                        trong mùa giáng sinh này.
+                    </p>
+                    <p class="message-text">
+                        Chúc em một mùa Giáng Sinh ấm áp, hạnh phúc và tràn đầy yêu thương! 
+                        Hẹn em mùa xuân năm sau nhé ^^ ❤️
+                        Anh sẽ luôn ở phía sau, ủng hộ em.
+                    </p>
+                    <p class="message-signature">
+                        Với tình cảm chân thành,<br>
+                        <span class="signature">🎁 Anh Đ</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Background Music -->
+    <audio id="backgroundMusic" loop autoplay>
+        <source src="assets/Snowman.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <script src="script.js"></script>
+</body>
+</html>

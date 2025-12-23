@@ -1,0 +1,1444 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg-dark: #0a1929;
+    --bg-darker: #051422;
+    --snow-white: #ffffff;
+    --tree-green: #0d5d1f;
+    --tree-green-light: #1a7a2e;
+    --tree-green-dark: #0a4a16;
+    --gift-red: #c62828;
+    --gift-red-dark: #b71c1c;
+    --gift-gold: #ffd700;
+    --gift-gold-light: #ffed4e;
+    --card-red: #c62828;
+    --card-gold: #f9a825;
+    --bg-red-dark: #8b0000;
+    --bg-red-medium: #b22222;
+    --bg-red-light: #dc143c;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: 
+        radial-gradient(ellipse at top, rgba(220, 20, 60, 0.3) 0%, transparent 50%),
+        radial-gradient(ellipse at bottom, rgba(178, 34, 34, 0.4) 0%, transparent 50%),
+        radial-gradient(ellipse at center, rgba(255, 69, 0, 0.15) 0%, transparent 70%),
+        linear-gradient(180deg, #8b0000 0%, #b22222 25%, #dc143c 50%, #b22222 75%, #8b0000 100%);
+    min-height: 100vh;
+    overflow: hidden;
+    position: relative;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        radial-gradient(2px 2px at 20% 30%, rgba(255, 255, 255, 0.8), transparent),
+        radial-gradient(2px 2px at 60% 70%, rgba(255, 255, 255, 0.6), transparent),
+        radial-gradient(1px 1px at 50% 50%, rgba(255, 255, 255, 0.9), transparent),
+        radial-gradient(1px 1px at 80% 10%, rgba(255, 255, 255, 0.7), transparent),
+        radial-gradient(2px 2px at 30% 80%, rgba(255, 255, 255, 0.5), transparent),
+        radial-gradient(1px 1px at 90% 40%, rgba(255, 255, 255, 0.8), transparent),
+        radial-gradient(2px 2px at 10% 60%, rgba(255, 255, 255, 0.6), transparent),
+        radial-gradient(1px 1px at 70% 20%, rgba(255, 255, 255, 0.7), transparent);
+    background-size: 200% 200%;
+    background-position: 0% 0%;
+    animation: starsMove 20s linear infinite;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.8;
+}
+
+@keyframes starsMove {
+    0% {
+        background-position: 0% 0%;
+    }
+    100% {
+        background-position: 100% 100%;
+    }
+}
+
+/* Snow Container */
+.snow-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.snowflake {
+    position: absolute;
+    color: var(--snow-white);
+    font-size: 1.5em;
+    font-family: Arial, sans-serif;
+    text-shadow: 0 0 5px rgba(255, 255, 255, 0.8);
+    animation: snowfall linear infinite;
+    opacity: 0.8;
+}
+
+@keyframes snowfall {
+    0% {
+        transform: translateY(-100px) translateX(0) rotate(0deg);
+        opacity: 0.8;
+    }
+    100% {
+        transform: translateY(100vh) translateX(100px) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Christmas Scene */
+.christmas-scene {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 5%;
+    z-index: 2;
+}
+
+.christmas-scene::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 20% 50%, rgba(255, 215, 0, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 80% 50%, rgba(255, 140, 0, 0.12) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* Christmas Title */
+.christmas-title {
+    position: absolute;
+    top: 10%;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    z-index: 3;
+    animation: titleFadeIn 1s ease-out;
+}
+
+.main-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 4rem;
+    color: var(--snow-white);
+    text-shadow: 
+        0 0 10px rgba(255, 215, 0, 0.8),
+        0 0 20px rgba(255, 215, 0, 0.6),
+        0 0 30px rgba(255, 215, 0, 0.4);
+    margin-bottom: 10px;
+    animation: titleGlow 2s ease-in-out infinite;
+}
+
+.sub-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2rem;
+    color: rgba(255, 255, 255, 0.9);
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}
+
+@keyframes titleFadeIn {
+    from {
+        opacity: 0;
+        transform: translateX(-50%) translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+    }
+}
+
+@keyframes titleGlow {
+    0%, 100% {
+        text-shadow: 
+            0 0 10px rgba(255, 215, 0, 0.8),
+            0 0 20px rgba(255, 215, 0, 0.6),
+            0 0 30px rgba(255, 215, 0, 0.4);
+    }
+    50% {
+        text-shadow: 
+            0 0 15px rgba(255, 215, 0, 1),
+            0 0 30px rgba(255, 215, 0, 0.8),
+            0 0 45px rgba(255, 215, 0, 0.6);
+    }
+}
+
+/* Santa with Sleigh */
+.santa-sleigh {
+    position: fixed;
+    top: 50%;
+    left: 5%;
+    transform: translateY(-50%);
+    width: 350px;
+    height: auto;
+    z-index: 5;
+    pointer-events: none;
+    animation: santaFloat 3s ease-in-out infinite;
+}
+
+.santa-sleigh-image {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.3));
+}
+
+@keyframes santaFloat {
+    0%, 100% {
+        transform: translateY(-50%) translateY(0);
+    }
+    50% {
+        transform: translateY(-50%) translateY(-10px);
+    }
+}
+
+/* Reindeer Decoration */
+.reindeer-decoration {
+    position: fixed;
+    top: 5%;
+    left: 5%;
+    width: 80px;
+    height: auto;
+    z-index: 6;
+    pointer-events: none;
+    display: none;
+}
+
+.reindeer-image {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.4));
+    animation: reindeerBounce 2s ease-in-out infinite;
+}
+
+@keyframes reindeerBounce {
+    0%, 100% {
+        transform: translateY(0) rotate(-2deg);
+    }
+    50% {
+        transform: translateY(-8px) rotate(2deg);
+    }
+}
+
+/* Gingerbread Cookie Decoration */
+.gingerbread-decoration {
+    position: fixed;
+    top: 5%;
+    right: 5%;
+    width: 80px;
+    height: auto;
+    z-index: 6;
+    pointer-events: none;
+    display: none;
+}
+
+.gingerbread-image {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.4));
+    animation: gingerbreadBounce 2s ease-in-out infinite;
+}
+
+@keyframes gingerbreadBounce {
+    0%, 100% {
+        transform: translateY(0) rotate(2deg);
+    }
+    50% {
+        transform: translateY(-8px) rotate(-2deg);
+    }
+}
+
+/* Christmas Stocking Decoration */
+.stocking-decoration {
+    position: fixed;
+    top: 5%;
+    left: 40%;
+    width: 80px;
+    height: auto;
+    z-index: 6;
+    pointer-events: none;
+    display: none;
+}
+
+.stocking-image {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.4));
+    animation: stockingSwing 3s ease-in-out infinite;
+}
+
+@keyframes stockingSwing {
+    0%, 100% {
+        transform: translateY(0) rotate(-5deg);
+    }
+    50% {
+        transform: translateY(-5px) rotate(5deg);
+    }
+}
+
+/* Candy Decoration */
+.candy-decoration {
+    position: fixed;
+    top: 5%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: auto;
+    z-index: 6;
+    pointer-events: none;
+    display: none;
+}
+
+.candy-image {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.4));
+    animation: candyFloat 2.5s ease-in-out infinite;
+}
+
+@keyframes candyFloat {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-10px) rotate(5deg);
+    }
+}
+
+/* Christmas Trees */
+.christmas-tree {
+    position: relative;
+    width: 350px;
+    height: 600px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: -80px;
+}
+
+.tree-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 0 25px rgba(255, 255, 255, 0.4));
+    animation: treeSway 4s ease-in-out infinite, treeGlow 3s ease-in-out infinite;
+    transition: transform 0.3s ease;
+}
+
+.christmas-tree:hover .tree-image {
+    transform: scale(1.05);
+    filter: drop-shadow(0 0 35px rgba(255, 215, 0, 0.6));
+}
+
+@keyframes treeSway {
+    0%, 100% {
+        transform: rotate(-1deg);
+    }
+    50% {
+        transform: rotate(1deg);
+    }
+}
+
+@keyframes treeGlow {
+    0%, 100% {
+        filter: drop-shadow(0 0 25px rgba(255, 255, 255, 0.4));
+    }
+    50% {
+        filter: drop-shadow(0 0 35px rgba(255, 215, 0, 0.5));
+    }
+}
+
+/* Sparkles around trees */
+.tree-sparkle {
+    position: absolute;
+    pointer-events: none;
+    z-index: 1;
+    font-size: 1.2rem;
+    animation: sparkleFloat 2s ease-in-out infinite;
+}
+
+.tree-sparkle::before {
+    content: '✨';
+    display: block;
+    filter: drop-shadow(0 0 5px rgba(255, 215, 0, 0.8));
+}
+
+/* Santa Claus */
+.santa-claus {
+    position: relative;
+    width: 200px;
+    height: 400px;
+    animation: santaWave 3s ease-in-out infinite;
+}
+
+.santa-head {
+    position: relative;
+    width: 120px;
+    height: 140px;
+    margin: 0 auto;
+}
+
+.santa-hat {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 80px;
+}
+
+.hat-top {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 15px solid transparent;
+    border-right: 15px solid transparent;
+    border-bottom: 60px solid #c62828;
+}
+
+.hat-brim {
+    position: absolute;
+    top: 50px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 25px;
+    background: #fff;
+    border-radius: 15px;
+}
+
+.hat-pom {
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 20px;
+    height: 20px;
+    background: #fff;
+    border-radius: 50%;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+}
+
+.santa-face {
+    position: absolute;
+    top: 50px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 90px;
+}
+
+.santa-eyes {
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 25px;
+}
+
+.santa-eyes .eye {
+    font-size: 1.2rem;
+    color: #000;
+}
+
+.santa-beard {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 60px;
+    background: #fff;
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+}
+
+.santa-mustache {
+    position: absolute;
+    top: 35px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 25px;
+    background: #fff;
+    border-radius: 50% 50% 50% 50% / 100% 100% 0% 0%;
+}
+
+.santa-body {
+    position: absolute;
+    top: 140px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 150px;
+    height: 200px;
+}
+
+.santa-coat {
+    width: 100%;
+    height: 180px;
+    background: #c62828;
+    border-radius: 80px 80px 20px 20px;
+    box-shadow: 0 0 20px rgba(198, 40, 40, 0.5);
+    position: relative;
+}
+
+.santa-coat::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 40px;
+    background: #fff;
+    border-radius: 80px 80px 0 0;
+}
+
+.santa-belt {
+    position: absolute;
+    top: 140px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 120px;
+    height: 25px;
+    background: #000;
+    border-radius: 5px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+}
+
+.santa-belt::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 30px;
+    height: 30px;
+    background: #ffd700;
+    border-radius: 50%;
+    box-shadow: 0 0 10px rgba(255, 215, 0, 0.8);
+}
+
+@keyframes santaWave {
+    0%, 100% {
+        transform: translateY(0) rotate(-2deg);
+    }
+    50% {
+        transform: translateY(-10px) rotate(2deg);
+    }
+}
+
+/* Gingerbread Cookie */
+.gingerbread-cookie {
+    position: relative;
+    width: 180px;
+    height: 300px;
+    animation: cookieBounce 2.5s ease-in-out infinite;
+}
+
+.cookie-body {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: #d4a574;
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    box-shadow: 
+        0 0 20px rgba(212, 165, 116, 0.6),
+        inset 0 0 30px rgba(139, 90, 43, 0.2);
+}
+
+.cookie-head {
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 100px;
+}
+
+.cookie-eyes {
+    position: absolute;
+    top: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 20px;
+}
+
+.cookie-eyes .eye-dot {
+    font-size: 1rem;
+    color: #fff;
+    text-shadow: 0 0 5px rgba(255, 255, 255, 0.8);
+}
+
+.cookie-mouth {
+    position: absolute;
+    top: 60px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 1.5rem;
+    color: #fff;
+    text-shadow: 0 0 5px rgba(255, 255, 255, 0.8);
+}
+
+.cookie-bow {
+    position: absolute;
+    top: 5px;
+    right: 10px;
+    font-size: 1.2rem;
+    filter: drop-shadow(0 0 5px rgba(255, 20, 147, 0.8));
+}
+
+.cookie-torso {
+    position: absolute;
+    top: 120px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 100px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    padding-top: 10px;
+}
+
+.cookie-button {
+    width: 12px;
+    height: 12px;
+    background: #c62828;
+    border-radius: 50%;
+    box-shadow: 0 0 8px rgba(198, 40, 40, 0.8);
+}
+
+.cookie-arms {
+    position: absolute;
+    top: 140px;
+    left: 20px;
+    width: 30px;
+    height: 80px;
+    background: #d4a574;
+    border-radius: 15px;
+    box-shadow: 0 0 10px rgba(212, 165, 116, 0.5);
+}
+
+.cookie-arms::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 110px;
+    width: 30px;
+    height: 80px;
+    background: #d4a574;
+    border-radius: 15px;
+    box-shadow: 0 0 10px rgba(212, 165, 116, 0.5);
+}
+
+.cookie-legs {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 15px;
+}
+
+.cookie-legs::before,
+.cookie-legs::after {
+    content: '';
+    width: 35px;
+    height: 60px;
+    background: #d4a574;
+    border-radius: 15px;
+    box-shadow: 0 0 10px rgba(212, 165, 116, 0.5);
+}
+
+.cookie-decoration {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border: 3px solid #8b5a3c;
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    pointer-events: none;
+}
+
+@keyframes cookieBounce {
+    0%, 100% {
+        transform: translateY(0) scale(1);
+    }
+    50% {
+        transform: translateY(-15px) scale(1.05);
+    }
+}
+
+/* Sparkles around characters */
+.side-character .tree-sparkle {
+    position: absolute;
+    pointer-events: none;
+    z-index: 1;
+    font-size: 1.2rem;
+    animation: sparkleFloat 2s ease-in-out infinite;
+}
+
+.side-character .tree-sparkle::before {
+    content: '✨';
+    display: block;
+    filter: drop-shadow(0 0 5px rgba(255, 215, 0, 0.8));
+}
+
+@keyframes sparkleFloat {
+    0%, 100% {
+        opacity: 0;
+        transform: translateY(0) scale(0.5) rotate(0deg);
+    }
+    25% {
+        opacity: 0.8;
+        transform: translateY(-15px) scale(1) rotate(90deg);
+    }
+    50% {
+        opacity: 1;
+        transform: translateY(-30px) scale(1.3) rotate(180deg);
+    }
+    75% {
+        opacity: 0.8;
+        transform: translateY(-15px) scale(1) rotate(270deg);
+    }
+}
+
+@keyframes sparklePulse {
+    0%, 100% {
+        opacity: 0.3;
+        transform: scale(0.8);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.5);
+    }
+}
+
+.tree-sparkle.pulse {
+    animation: sparklePulse 1.5s ease-in-out infinite;
+}
+
+/* Gift Box */
+.gift-container {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    z-index: 10;
+}
+
+.gift-box {
+    position: relative;
+    width: 200px;
+    height: 200px;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+    animation: float 3s ease-in-out infinite;
+}
+
+.gift-box:hover {
+    transform: scale(1.1);
+}
+
+.gift-box-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    z-index: 0;
+    filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.5));
+}
+
+.gift-box::before {
+    display: none;
+}
+
+@keyframes giftGlow {
+    0%, 100% {
+        box-shadow: 
+            0 10px 30px rgba(25, 118, 210, 0.5),
+            0 0 40px rgba(255, 215, 0, 0.4);
+    }
+    50% {
+        box-shadow: 
+            0 15px 40px rgba(25, 118, 210, 0.7),
+            0 0 60px rgba(255, 215, 0, 0.6);
+    }
+}
+
+.gift-lid {
+    position: absolute;
+    top: -20px;
+    left: 0;
+    width: 100%;
+    height: 30px;
+    background: linear-gradient(135deg, #0d47a1 0%, #1565c0 100%);
+    border-radius: 10px 10px 0 0;
+    box-shadow: 0 5px 15px rgba(13, 71, 161, 0.5);
+    transition: transform 0.5s ease;
+}
+
+.gift-box.opened .gift-lid {
+    transform: translateY(-100px) rotate(-10deg);
+    opacity: 0;
+}
+
+.gift-bow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+}
+
+.bow-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 30px;
+    height: 30px;
+    background: var(--gift-gold);
+    border-radius: 50%;
+    box-shadow: 0 0 15px var(--gift-gold);
+}
+
+.bow-left,
+.bow-right {
+    position: absolute;
+    top: 50%;
+    width: 40px;
+    height: 50px;
+    background: var(--gift-gold);
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+}
+
+.bow-left {
+    left: -30px;
+    transform: translateY(-50%) rotate(-20deg);
+}
+
+.bow-right {
+    right: -30px;
+    transform: translateY(-50%) rotate(20deg);
+}
+
+.gift-sparkle {
+    position: absolute;
+    top: 20%;
+    left: 20%;
+    width: 10px;
+    height: 10px;
+    background: var(--gift-gold-light);
+    border-radius: 50%;
+    animation: sparkle 2s ease-in-out infinite;
+    box-shadow: 0 0 10px var(--gift-gold-light);
+}
+
+@keyframes sparkle {
+    0%, 100% {
+        opacity: 0;
+        transform: scale(0);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.5);
+    }
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+.gift-hint {
+    color: var(--snow-white);
+    font-size: 1.2rem;
+    text-align: center;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+    animation: pulse 2s ease-in-out infinite;
+    font-family: 'Dancing Script', cursive;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 0.7;
+    }
+    50% {
+        opacity: 1;
+    }
+}
+
+/* Particles Explosion */
+.particles-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 5;
+}
+
+.particle {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: var(--gift-gold);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--gift-gold);
+    animation: explode 1s ease-out forwards;
+}
+
+@keyframes explode {
+    0% {
+        opacity: 1;
+        transform: scale(1) translate(0, 0);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(0) translate(var(--tx), var(--ty));
+    }
+}
+
+/* Confetti */
+.confetti-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 6;
+}
+
+.confetti {
+    position: absolute;
+    animation: confettiFall 2s ease-out forwards;
+}
+
+@keyframes confettiFall {
+    0% {
+        opacity: 1;
+        transform: translate(0, 0) rotate(0deg);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(var(--tx), var(--ty)) rotate(var(--rotate));
+    }
+}
+
+/* Christmas Card - flies out from gift */
+.christmas-card {
+    position: fixed;
+    width: 400px;
+    max-width: 90vw;
+    perspective: 1000px;
+    z-index: 2000;
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, -50%) scale(0);
+    top: 50%;
+    left: 50%;
+    transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.5s ease;
+}
+
+.christmas-card.show {
+    opacity: 1;
+    pointer-events: all;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.card-inner {
+    position: relative;
+    width: 100%;
+    height: 400px;
+    transform-style: preserve-3d;
+    transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.gift-card-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.5));
+}
+
+.card-front,
+.card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+    box-sizing: border-box;
+    overflow: hidden;
+    word-wrap: break-word;
+    word-break: break-word;
+}
+
+.card-front {
+    background: linear-gradient(135deg, var(--card-red) 0%, #e53935 100%);
+    color: var(--snow-white);
+}
+
+.card-back {
+    background: linear-gradient(135deg, #fff 0%, #f5f5f5 100%);
+    color: var(--bg-dark);
+    transform: rotateY(180deg);
+}
+
+.card-inner.flipped {
+    transform: rotateY(180deg);
+}
+
+.card-snowflakes {
+    position: absolute;
+    top: 20px;
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    font-size: 2rem;
+    opacity: 0.8;
+}
+
+.card-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 3.5rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    animation: titleGlow 2s ease-in-out infinite;
+    text-align: center;
+    max-width: 100%;
+    word-wrap: break-word;
+}
+
+@keyframes titleGlow {
+    0%, 100% {
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3), 0 0 20px rgba(255, 255, 255, 0.5);
+    }
+    50% {
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3), 0 0 30px rgba(255, 255, 255, 0.8);
+    }
+}
+
+.card-subtitle {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2rem;
+    opacity: 0.9;
+}
+
+.card-hint {
+    position: absolute;
+    bottom: 20px;
+    font-size: 0.9rem;
+    opacity: 0.8;
+    font-style: italic;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+.card-message {
+    text-align: center;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 0 10px;
+    word-wrap: break-word;
+    word-break: break-word;
+    overflow-wrap: break-word;
+}
+
+.card-message h2 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.5rem;
+    color: var(--card-red);
+    margin-bottom: 20px;
+}
+
+.message-text {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: var(--bg-dark);
+    margin-bottom: 30px;
+    max-width: 100%;
+    word-wrap: break-word;
+    word-break: break-word;
+    overflow-wrap: break-word;
+}
+
+.message-signature {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.5rem;
+    color: var(--card-red);
+    margin-top: 20px;
+}
+
+.signature {
+    display: block;
+    margin-top: 10px;
+    font-size: 1.8rem;
+}
+
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    body {
+        overflow-y: auto;
+        overflow-x: hidden;
+        min-height: 100vh;
+    }
+
+    .santa-sleigh {
+        top: 12%;
+        width: 150px;
+        z-index: 8;
+    }
+
+    .reindeer-decoration {
+        display: block;
+        top: 3%;
+        left: 3%;
+        width: 60px;
+    }
+
+    .gingerbread-decoration {
+        display: block;
+        top: 3%;
+        right: 3%;
+        width: 60px;
+    }
+
+    .stocking-decoration {
+        display: block;
+        bottom: 3%;
+        left: 3%;
+        width: 60px;
+    }
+
+    .christmas-title {
+        position: absolute;
+        top: 8%;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 100%;
+        margin-bottom: 0;
+        z-index: 10;
+    }
+
+    .main-title {
+        font-size: 2.2rem;
+        margin-bottom: 5px;
+    }
+
+    .sub-title {
+        font-size: 1.3rem;
+    }
+
+    .christmas-scene {
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 20px 10px;
+        gap: 20px;
+        min-height: 100vh;
+        height: 100vh;
+        max-height: 100vh;
+        overflow: hidden;
+    }
+
+    .left-tree {
+        display: none;
+    }
+
+    .gift-container {
+        order: 1;
+        flex: 0 0 auto;
+        width: auto;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin: 0;
+        z-index: 100;
+        position: relative;
+    }
+
+    .gift-box {
+        width: 160px;
+        height: 160px;
+    }
+
+    .gift-hint {
+        font-size: 1rem;
+        margin-top: 10px;
+        text-align: center;
+    }
+
+    .right-tree {
+        order: 2;
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: auto;
+        height: 60vh;
+        max-height: 60vh;
+        z-index: 1;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .christmas-card {
+        width: 85vw;
+        max-width: 380px;
+    }
+
+    .card-inner {
+        height: 320px;
+    }
+
+    .card-title {
+        font-size: 2.2rem;
+        max-width: 100%;
+        line-height: 1.2;
+    }
+
+    .card-subtitle {
+        font-size: 1.4rem;
+        max-width: 100%;
+    }
+
+    .card-message {
+        padding: 0 5px;
+    }
+
+    .card-message h2 {
+        font-size: 1.9rem;
+        max-width: 100%;
+        line-height: 1.3;
+    }
+
+    .message-text {
+        font-size: 1rem;
+        padding: 0 5px;
+        line-height: 1.6;
+    }
+}
+
+@media (max-width: 480px) {
+    .santa-sleigh {
+        top: 70% !important;
+        width: 420px;
+        left: 1% !important;
+        z-index: 8;
+    }
+
+    .reindeer-decoration {
+        display: block;
+        top: 2%;
+        left: 2%;
+        width: 80px;
+    }
+
+    .gingerbread-decoration {
+        display: block;
+        top: 2%;
+        right: 2%;
+        width: 60px;
+    }
+
+    .stocking-decoration {
+        display: block;
+        top: 3%;
+        left: 30%;
+        width: 60px;
+    }
+
+    .candy-decoration {
+        display: block;
+        top: 4%;
+        left: 66%;
+        transform: translateX(-66%);
+        width: 36px;
+    }
+
+    .christmas-title {
+        position: absolute;
+        top: 14%;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 100%;
+        margin-bottom: 0;
+        z-index: 10;
+    }
+
+    .main-title {
+        font-size: 1.8rem;
+        margin-bottom: 5px;
+    }
+
+    .sub-title {
+        font-size: 1.1rem;
+    }
+
+    .christmas-scene {
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 10px 5px;
+        gap: 15px;
+        min-height: 100vh;
+        height: 100vh;
+        max-height: 100vh;
+        overflow: hidden;
+    }
+
+    .left-tree {
+        display: none;
+    }
+
+    .christmas-tree {
+        width: 100px;
+        height: 160px;
+        max-height: 25vh;
+        position: relative;
+        z-index: 1;
+    }
+
+    .right-tree {
+        position: fixed;
+        top: 65%;
+        left: 55%;
+        transform: translate(-50%, -65%);
+        width: auto;
+        height: 60vh;
+        max-height: 60vh;
+        z-index: 1;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .gift-container {
+        z-index: 100;
+        position: relative;
+        margin: 5px 0;
+    }
+
+    .tree-image {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+    }
+
+    .right-tree .tree-image {
+        width: auto;
+        height: 100%;
+        object-fit: contain;
+        margin: 0 auto;
+        display: block;
+    }
+
+    .gift-box {
+        width: 140px;
+        height: 140px;
+    }
+
+    .gift-hint {
+        font-size: 1.5rem;
+        margin-top: 8px;
+    }
+
+    .christmas-card {
+        width: 90vw;
+        max-width: 320px;
+    }
+
+    .card-inner {
+        height: 470px;
+    }
+
+    .card-front,
+    .card-back {
+        padding: 20px 10px;
+    }
+
+    .card-title {
+        font-size: 1.9rem;
+        max-width: 100%;
+        line-height: 1.2;
+    }
+
+    .card-subtitle {
+        font-size: 1.2rem;
+        max-width: 100%;
+    }
+
+    .card-message {
+        padding: 0;
+    }
+
+    .card-message h2 {
+        font-size: 1.6rem;
+        max-width: 100%;
+        line-height: 1.3;
+        margin-bottom: 15px;
+    }
+
+    .message-text {
+        font-size: 0.9rem;
+        line-height: 1.6;
+        padding: 0 8px;
+        margin-bottom: 20px;
+    }
+
+    .message-signature {
+        font-size: 1.2rem;
+        padding: 0 5px;
+    }
+}
